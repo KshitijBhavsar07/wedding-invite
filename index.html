@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Aarav &amp; Ananya — Wedding Invitation &amp; RSVP</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond, Great Vibes, Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blush: '#E8B7B2',
+            blushSoft: '#F6E6E4',
+            ivory: '#FAF5EE',
+            cream: '#F4EBE0',
+            sage: '#7A8B76',
+            sageLight: '#E1E7DF',
+            sageDark: '#51614E',
+            gold: '#C49A45',
+            goldLight: '#DFC58A',
+            goldDark: '#96722B',
+            espresso: '#3B2F2F',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            sans: ['"Montserrat"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =========================================
+       BASE & FLUID RESPONSIVE TYPOGRAPHY
+    ========================================= */
+    :root {
+      --bg-page: #efe5dc;
+      --gold: #C49A45;
+      --gold-light: #DFC58A;
+      --gold-dark: #96722B;
+      --sage: #7A8B76;
+      --sage-dark: #51614E;
+      --blush: #E8B7B2;
+      --ivory: #FAF5EE;
+      --espresso: #3B2F2F;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-page);
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--espresso);
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(rgba(196, 154, 69, 0.09) 1px, transparent 0),
+        radial-gradient(rgba(232, 183, 178, 0.22) 1px, transparent 0);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    body.locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    .fluid-hero-title {
+      font-size: clamp(3.3rem, 9vw, 6.2rem);
+      line-height: 0.92;
+    }
+    .fluid-section-title {
+      font-size: clamp(2.6rem, 5.5vw, 4rem);
+      line-height: 1.05;
+    }
+    .fluid-eyebrow {
+      font-size: clamp(0.625rem, 1.1vw, 0.75rem);
+      letter-spacing: 0.26em;
+    }
+
+    /* =========================================
+       1. 3D SPLIT PALACE DOOR SPLASH GATE
+    ========================================= */
+    #splash-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      perspective: 2200px;
+      display: flex;
+      background: #f3eadc url('assets/curtains-closed_2.jpg') center/cover no-repeat;
+      transition: opacity 0.65s ease 0.25s, visibility 0.65s ease 0.25s;
+    }
+    #splash-gate.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .door-panel {
+      position: relative;
+      width: 50%;
+      height: 100%;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 1.65s cubic-bezier(0.22, 1, 0.36, 1);
+      background-color: #e4b5b0;
+      background-image:
+        radial-gradient(circle at 50% 50%, rgba(196, 154, 69, 0.25) 0%, transparent 65%),
+        repeating-linear-gradient(0deg, rgba(150, 114, 43, 0.08) 0px, rgba(150, 114, 43, 0.08) 2px, transparent 2px, transparent 60px);
+      box-shadow: inset 0 0 80px rgba(59, 47, 47, 0.42);
+    }
+    .door-left {
+      transform-origin: left center;
+      border-right: 2px solid var(--gold-dark);
+    }
+    .door-right {
+      transform-origin: right center;
+      border-left: 2px solid var(--gold-dark);
+    }
+    #splash-gate.opening .door-left {
+      transform: rotateY(-102deg);
+    }
+    #splash-gate.opening .door-right {
+      transform: rotateY(102deg);
+    }
+
+    .door-img-layer {
+      position: absolute;
+      top: 0;
+      width: 200%;
+      height: 100%;
+      background-image: url('assets/door.jpg');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      pointer-events: none;
+    }
+    .door-left .door-img-layer { left: 0; }
+    .door-right .door-img-layer { right: 0; }
+
+    .door-panel::after {
+      content: '';
+      position: absolute;
+      inset: clamp(12px, 2.5vw, 28px);
+      border: 1.5px solid rgba(223, 197, 138, 0.6);
+      pointer-events: none;
+    }
+
+    @media (min-width: 1024px) {
+      .door-img-layer {
+        background-position: center 42%;
+      }
+    }
+
+    /* Glowing Seal Button */
+    #open-seal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 105;
+      transition: transform 0.45s ease, opacity 0.45s ease;
+    }
+    #splash-gate.opening #open-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.78);
+      pointer-events: none;
+    }
+    .seal-pulse {
+      animation: sealGlow 2.6s ease-in-out infinite;
+    }
+    @keyframes sealGlow {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(223, 197, 138, 0.7), 0 14px 36px rgba(45, 31, 30, 0.5);
+      }
+      50% {
+        box-shadow: 0 0 0 20px rgba(223, 197, 138, 0), 0 18px 44px rgba(45, 31, 30, 0.6);
+      }
+    }
+
+    /* =========================================
+       2. SPLIT CLOSED CURTAIN & OPEN DRAPES
+    ========================================= */
+    #curtain-split-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: flex;
+      pointer-events: none;
+      overflow: hidden;
+      background: #f3eadc;
+    }
+
+    #curtain-split-wrap.hidden-after-open {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    #curtain-split-wrap.hidden-after-open {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .curtain-panel {
+      position: relative;
+      width: 50%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #f3eadc;
+      background-image: url('assets/curtains-closed_2.jpg');
+      background-size: 200% 100%;
+      background-repeat: no-repeat;
+      will-change: transform, opacity;
+      transition: transform 1.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.15s ease 0.45s;
+    }
+
+    #curtain-left {
+      transform-origin: left center;
+      background-position: left top;
+      box-shadow: inset -28px 0 42px -18px rgba(59, 47, 47, 0.28);
+    }
+
+    #curtain-right {
+      transform-origin: right center;
+      background-position: right top;
+      box-shadow: inset 28px 0 42px -18px rgba(59, 47, 47, 0.28);
+    }
+
+    /* Center seam gather highlight when closed */
+    #curtain-left::after,
+    #curtain-right::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 24px;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(255, 252, 245, 0), rgba(150, 114, 43, 0.16), rgba(255, 252, 245, 0.42));
+    }
+    #curtain-left::after { right: 0; }
+    #curtain-right::after { left: 0; transform: scaleX(-1); }
+
+    #curtain-split-wrap.parted #curtain-left {
+      transform: translateX(-102%) scaleX(0.22);
+      opacity: 0;
+    }
+    #curtain-split-wrap.parted #curtain-right {
+      transform: translateX(102%) scaleX(0.22);
+      opacity: 0;
+    }
+    #curtain-split-wrap.parted #curtain-right {
+      transform: translateX(102%) scaleX(0.22);
+      opacity: 0.12;
+    }
+
+    @keyframes curtainSplitLeft {
+      0% { transform: translateX(0) scaleX(1); opacity: 1; }
+      65% { transform: translateX(-72%) scaleX(0.45); opacity: 0.72; }
+      100% { transform: translateX(-102%) scaleX(0.22); opacity: 0.12; }
+    }
+    @keyframes curtainSplitRight {
+      0% { transform: translateX(0) scaleX(1); opacity: 1; }
+      65% { transform: translateX(72%) scaleX(0.45); opacity: 0.72; }
+      100% { transform: translateX(102%) scaleX(0.22); opacity: 0.12; }
+    }
+    @keyframes openDrapesSettle {
+      0% { opacity: 0; transform: translateY(-14px) scale(1.03); }
+      100% { opacity: 0.96; transform: translateY(0) scale(1); }
+    }
+    @keyframes courtyardReveal {
+      0% { opacity: 0.25; transform: scale(1.04); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Stage 3: Warm Ivory/Gold Flash Reveal Overlay */
+    #flash-reveal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at 50% 42%, rgba(255, 253, 245, 0.98) 0%, rgba(246, 232, 198, 0.85) 38%, rgba(250, 245, 238, 0.35) 72%, rgba(250, 245, 238, 0) 100%);
+      will-change: opacity, transform;
+    }
+    #flash-reveal-overlay.flashing {
+      animation: goldenFlash 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes goldenFlash {
+      0% { opacity: 0; transform: scale(0.92); }
+      18% { opacity: 0.96; transform: scale(1.06); }
+      45% { opacity: 0.55; transform: scale(1.12); }
+      100% { opacity: 0; transform: scale(1.18); }
+    }
+
+    /* Hero Content Stage 3 Scale/Fade-In */
+    #hero-content {
+      opacity: 0;
+      transform: translateY(18px) scale(0.95);
+      filter: blur(4px);
+      will-change: opacity, transform, filter;
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), filter 0.85s ease;
+    }
+    #hero-content.revealed {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+
+    /* Open Draped Curtain Swags Frame (multiply removes white paper background over courtyard) */
+    #curtain-open-layer {
+      background-image: url('assets/curtains-open.jpg');
+      background-size: cover;
+      background-position: top center;
+      background-repeat: no-repeat;
+      mix-blend-mode: multiply;
+      opacity: 0;
+      will-change: opacity, transform;
+      transition: opacity 1.1s ease 0.25s, transform 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+    }
+    #curtain-open-layer.revealed {
+      opacity: 0.96;
+      transform: translateY(0) scale(1);
+    }
+    @media (min-width: 1024px) {
+      #curtain-open-layer {
+        background-size: 100% auto;
+        background-position: top center;
+      }
+    }
+
+    /* Hero Courtyard / Garden Background */
+    #hero-courtyard-bg {
+      background-image: url('assets/courtyard.jpg');
+      background-size: cover;
+      background-position: center bottom;
+      background-repeat: no-repeat;
+      opacity: 0;
+      will-change: opacity, transform;
+      transition: opacity 1.1s ease 0.1s, transform 1.3s ease 0.1s;
+    }
+    #hero-courtyard-bg.revealed {
+      opacity: 1;
+      transform: scale(1);
+    }
+    @media (min-width: 768px) {
+      #hero-courtyard-bg {
+        background-size: cover;
+        background-position: center 62%;
+      }
+    }
+    @media (min-width: 1024px) {
+      #hero-courtyard-bg {
+        background-size: 100% 100%;
+        background-position: center center;
+      }
+    }
+
+    /* =========================================
+       PETALS & CONFETTI CANVASES
+    ========================================= */
+    #petals-canvas,
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+    #petals-canvas { z-index: 35; }
+    #confetti-canvas { z-index: 60; }
+
+    /* =========================================
+       STATIONERY CARD & BLUSH PAPER TEXTURE
+    ========================================= */
+    .stationery-card {
+      background:
+        linear-gradient(155deg, rgba(255, 253, 249, 0.86) 0%, rgba(248, 241, 231, 0.82) 100%),
+        url('assets/paper-texture.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      border: 1px solid var(--gold-light);
+      box-shadow: 0 20px 50px rgba(59, 47, 47, 0.08);
+      position: relative;
+    }
+    .paper-section-bg {
+      background-image:
+        linear-gradient(180deg, rgba(250, 245, 238, 0.74) 0%, rgba(246, 230, 228, 0.60) 50%, rgba(250, 245, 238, 0.76) 100%),
+        url('assets/paper-texture.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .stationery-card::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(196, 154, 69, 0.4);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Scratch heart clip */
+    .heart-clip {
+      clip-path: path('M140 248 C140 248 24 176 24 94 C24 48 60 18 100 18 C122 18 134 30 140 42 C146 30 158 18 180 18 C220 18 256 48 256 94 C256 176 140 248 140 248 Z');
+    }
+
+    /* Equalizer Pulse for Music Toggle */
+    .eq-bar {
+      width: 2.5px;
+      border-radius: 999px;
+      background-color: currentColor;
+      transition: height 0.2s ease;
+    }
+    .music-playing .eq-bar:nth-child(1) { animation: eq 0.7s ease-in-out infinite alternate; }
+    .music-playing .eq-bar:nth-child(2) { animation: eq 0.55s ease-in-out infinite alternate 0.15s; }
+    .music-playing .eq-bar:nth-child(3) { animation: eq 0.8s ease-in-out infinite alternate 0.3s; }
+    @keyframes eq {
+      0% { height: 4px; }
+      100% { height: 15px; }
+    }
+  </style>
+</head>
+<body class="locked antialiased selection:bg-blush/45 selection:text-espresso">
+
+  <!-- Ambient Floating Petals Canvas -->
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+
+  <!-- Stage 3 Luminous Warm Ivory/Gold Flash Overlay -->
+  <div id="flash-reveal-overlay" aria-hidden="true"></div>
+
+  <!-- Confetti Burst Canvas (Scratch Reveal + RSVP Success) -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Background Audio Element -->
+  <audio id="bg-music" loop preload="none">
+    <source src="assets/music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- =========================================================
+       1. SPLASH / GATE SCREEN (3D Split Blush Palace Doors)
+  ========================================================== -->
+  <section id="splash-gate" aria-label="Wedding Invitation Gate">
+    <!-- Left Half Door -->
+    <div class="door-panel door-left">
+      <div class="door-img-layer"></div>
+    </div>
+    <!-- Right Half Door -->
+    <div class="door-panel door-right">
+      <div class="door-img-layer"></div>
+    </div>
+
+    <!-- Glowing Antique-Gold "Tap to Open" Seal -->
+    <button id="open-seal" type="button" aria-label="Tap to open wedding invitation"
+      class="seal-pulse group w-36 h-36 sm:w-44 sm:h-44 lg:w-48 lg:h-48 rounded-full bg-gradient-to-br from-[#fffaf0] via-[#f0dfc0] to-[#cfa968] border-2 border-goldDark/80 flex flex-col items-center justify-center text-center p-4 cursor-pointer focus:outline-none">
+      <div class="w-full h-full rounded-full border border-goldDark/50 flex flex-col items-center justify-center px-2">
+        <svg class="w-5 h-5 text-goldDark mb-1" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
+        </svg>
+        <span class="font-script text-3xl sm:text-4xl text-espresso leading-none">A &amp; A</span>
+        <span class="font-sans text-[10px] tracking-[0.22em] uppercase text-goldDark font-bold mt-1.5 group-hover:tracking-[0.26em] transition-all">
+          Tap to Open
+        </span>
+      </div>
+    </button>
+  </section>
+
+  <!-- Full-Screen Closed Split Cream Curtain Layer (Right behind the doors) -->
+  <div id="curtain-split-wrap" aria-hidden="true">
+    <div id="curtain-left" class="curtain-panel"></div>
+    <div id="curtain-right" class="curtain-panel"></div>
+  </div>
+
+  <!-- =========================================================
+       MAIN RESPONSIVE CONTAINER
+       - Mobile (<640px): full-bleed
+       - Tablet (640–1024px): centered elevated frame
+       - Laptop (>1024px): max-w-[1120px] editorial layout
+  ========================================================== -->
+  <main class="relative w-full lg:max-w-[1120px] mx-auto bg-ivory lg:my-6 lg:rounded-[32px] shadow-2xl min-h-screen overflow-hidden border-x lg:border border-goldLight/40">
+
+    <!-- =========================================================
+         2. HERO SECTION WITH SPLIT CURTAIN & OPEN DRAPES
+    ========================================================== -->
+    <section id="hero" class="relative min-h-[92vh] sm:min-h-[96vh] lg:min-h-[86vh] flex flex-col items-center justify-start sm:justify-center text-center px-5 sm:px-10 lg:px-16 pt-28 pb-56 sm:pt-32 sm:pb-60 lg:py-24 overflow-hidden bg-gradient-to-b from-[#fbf5ee] via-[#f6e8e4] to-[#f2e6da]">
+      <!-- Hero Courtyard / Garden Background -->
+      <div id="hero-courtyard-bg" class="absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+
+      <!-- Soft radial glow inside the central arch for crisp text readability -->
+      <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_55%_45%_at_50%_40%,rgba(255,252,246,0.78)_0%,rgba(255,252,246,0.28)_60%,transparent_100%)]" aria-hidden="true"></div>
+
+      <!-- Open Side-Draped Curtain Swags Frame -->
+      <div id="curtain-open-layer" class="absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+
+      <!-- Hero Content (Centered inside the open cream Mughal arch space) -->
+      <div id="hero-content" class="relative z-10 max-w-md sm:max-w-lg lg:max-w-xl mx-auto mt-2 sm:-mt-8 lg:-mt-14">
+        <!-- Crest / Monogram -->
+        <div class="w-16 h-16 lg:w-20 lg:h-20 mx-auto mb-5 rounded-full border border-gold/60 bg-ivory/85 flex items-center justify-center shadow-sm backdrop-blur-xs">
+          <svg class="w-9 h-9 lg:w-11 lg:h-11 text-gold" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path d="M32 6 C40 16, 48 18, 56 32 C48 46, 40 48, 32 58 C24 48, 16 46, 8 32 C16 18, 24 16, 32 6 Z" />
+            <circle cx="32" cy="32" r="14" stroke-dasharray="2 3" />
+          </svg>
+        </div>
+
+        <p class="font-sans fluid-eyebrow uppercase text-sageDark font-semibold mb-3">
+          Together With Their Families
+        </p>
+
+        <h1 class="font-script fluid-hero-title text-espresso drop-shadow-sm">
+          Aarav
+          <span class="inline-block lg:mx-3 text-4xl sm:text-5xl lg:text-6xl text-gold align-middle">&amp;</span>
+          Ananya
+        </h1>
+
+        <div class="flex items-center justify-center gap-3 my-6">
+          <span class="w-12 sm:w-20 h-px bg-gold/60"></span>
+          <svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
+          </svg>
+          <span class="w-12 sm:w-20 h-px bg-gold/60"></span>
+        </div>
+
+        <p class="font-serif italic text-xl sm:text-2xl lg:text-3xl text-espresso/90 tracking-wide">
+          Invite you to celebrate their wedding
+        </p>
+        <p class="font-sans text-xs sm:text-sm uppercase tracking-[0.22em] text-goldDark font-semibold mt-4">
+          12 • 12 • 2026 &nbsp;|&nbsp; Udaipur, Rajasthan
+        </p>
+
+        <!-- Scroll Cue -->
+        <a href="#blessings" class="inline-flex flex-col items-center mt-12 text-sageDark/85 hover:text-goldDark transition">
+          <span class="font-sans text-[10px] uppercase tracking-[0.24em] mb-1.5 font-medium">Scroll to Explore</span>
+          <svg class="w-4 h-4 animate-bounce" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. BLESSINGS & INVITATION NOTE CARD
+    ========================================================== -->
+    <section id="blessings" class="paper-section-bg px-5 sm:px-10 lg:px-16 py-14 lg:py-20">
+      <div class="stationery-card rounded-3xl px-6 py-12 sm:px-12 lg:py-16 text-center reveal">
+        <!-- Corner Botanical Accents -->
+        <svg class="w-10 h-10 lg:w-14 lg:h-14 text-sage/60 absolute top-4 left-4" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M6 42 C6 22, 22 6, 42 6" />
+          <path d="M12 28 C16 24, 22 24, 24 28 C20 30, 14 30, 12 28 Z" fill="currentColor" fill-opacity="0.2" />
+          <path d="M24 16 C28 12, 34 12, 36 16 C32 18, 26 18, 24 16 Z" fill="currentColor" fill-opacity="0.2" />
+        </svg>
+        <svg class="w-10 h-10 lg:w-14 lg:h-14 text-sage/60 absolute top-4 right-4 -scale-x-100" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M6 42 C6 22, 22 6, 42 6" />
+          <path d="M12 28 C16 24, 22 24, 24 28 C20 30, 14 30, 12 28 Z" fill="currentColor" fill-opacity="0.2" />
+          <path d="M24 16 C28 12, 34 12, 36 16 C32 18, 26 18, 24 16 Z" fill="currentColor" fill-opacity="0.2" />
+        </svg>
+
+        <p class="font-serif text-goldDark text-lg sm:text-xl tracking-wider mb-1">॥ श्री गणेशाय नमः ॥</p>
+        <p class="font-sans fluid-eyebrow uppercase text-sageDark font-semibold mb-6">
+          With the blessings of the Almighty
+        </p>
+
+        <p class="font-serif italic text-lg sm:text-2xl text-espresso/90 leading-relaxed max-w-2xl mx-auto">
+          We joyfully request the honour of your gracious presence at the wedding celebration of
+        </p>
+
+        <div class="my-8 grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-4 md:gap-8 max-w-3xl mx-auto">
+          <div>
+            <h2 class="font-script text-4xl sm:text-5xl text-espresso">Aarav Kapoor</h2>
+            <p class="font-sans text-[11px] uppercase tracking-wider text-espresso/70 mt-1.5">
+              S/o Shri Rajiv Kapoor &amp; Smt. Meera Kapoor
+            </p>
+          </div>
+          <p class="font-script text-4xl text-gold">&amp;</p>
+          <div>
+            <h2 class="font-script text-4xl sm:text-5xl text-espresso">Ananya Shah</h2>
+            <p class="font-sans text-[11px] uppercase tracking-wider text-espresso/70 mt-1.5">
+              D/o Shri Arvind Shah &amp; Smt. Kavita Shah
+            </p>
+          </div>
+        </div>
+
+        <div class="w-28 h-px bg-gold/55 mx-auto my-6"></div>
+        <p class="font-serif text-lg sm:text-xl text-espresso/85">
+          The Oberoi Udaivilas &bull; Udaipur, Rajasthan
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. SCRATCH-TO-REVEAL HEART + LIVE COUNTDOWN
+            (Side-by-side on Laptop/Desktop)
+    ========================================================== -->
+    <section id="save-the-date" class="paper-section-bg px-5 sm:px-10 lg:px-16 py-12 lg:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center reveal">
+        <!-- Left: Scratch Heart -->
+        <div class="text-center">
+          <p class="font-sans fluid-eyebrow uppercase text-sageDark font-semibold mb-1">Save The Date</p>
+          <h2 class="font-script fluid-section-title text-espresso mb-2">Scratch to Reveal</h2>
+          <p class="font-serif italic text-base sm:text-lg text-espresso/75 mb-7">
+            Swipe or drag across the sage heart below
+          </p>
+
+          <div class="relative w-[280px] h-[260px] mx-auto select-none touch-none">
+            <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 280 260">
+              <path d="M140 248 C140 248 24 176 24 94 C24 48 60 18 100 18 C122 18 134 30 140 42 C146 30 158 18 180 18 C220 18 256 48 256 94 C256 176 140 248 140 248 Z"
+                fill="#fffdf8" stroke="#C49A45" stroke-width="3" />
+            </svg>
+
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center pt-2">
+              <p class="font-sans text-[10px] uppercase tracking-[0.22em] text-sageDark font-semibold">Saturday</p>
+              <p class="font-serif text-5xl font-semibold text-goldDark leading-none my-1">12 • 12 • 2026</p>
+              <p class="font-script text-3xl text-espresso leading-none mt-1">December</p>
+              <p class="font-sans text-[10px] tracking-[0.2em] uppercase text-espresso/70 mt-1.5">Udaipur, Rajasthan</p>
+            </div>
+
+            <canvas id="scratch-canvas" width="280" height="260"
+              class="absolute inset-0 w-full h-full cursor-pointer heart-clip"></canvas>
+          </div>
+
+          <p id="scratch-status" class="font-sans text-xs text-sageDark mt-4 h-5 transition-opacity">
+            Keep scratching to reveal the date...
+          </p>
+          <button id="reset-scratch" type="button"
+            class="hidden mt-2 font-sans text-[11px] uppercase tracking-wider text-goldDark underline underline-offset-4 hover:text-espresso">
+            Scratch Again
+          </button>
+        </div>
+
+        <!-- Right: Live Countdown Timer -->
+        <div class="stationery-card rounded-3xl p-8 sm:p-10 text-center">
+          <p class="font-sans fluid-eyebrow uppercase text-sageDark font-semibold mb-1">Counting Down To</p>
+          <h3 class="font-script text-5xl text-espresso mb-7">Our Forever</h3>
+
+          <div class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md mx-auto">
+            <div class="rounded-2xl bg-ivory border border-goldLight/80 py-4 px-1 shadow-sm">
+              <p id="cd-days" class="font-serif text-3xl sm:text-4xl font-semibold text-goldDark leading-none">00</p>
+              <p class="font-sans text-[10px] uppercase tracking-wider text-sageDark mt-1.5 font-medium">Days</p>
+            </div>
+            <div class="rounded-2xl bg-ivory border border-goldLight/80 py-4 px-1 shadow-sm">
+              <p id="cd-hours" class="font-serif text-3xl sm:text-4xl font-semibold text-goldDark leading-none">00</p>
+              <p class="font-sans text-[10px] uppercase tracking-wider text-sageDark mt-1.5 font-medium">Hours</p>
+            </div>
+            <div class="rounded-2xl bg-ivory border border-goldLight/80 py-4 px-1 shadow-sm">
+              <p id="cd-mins" class="font-serif text-3xl sm:text-4xl font-semibold text-goldDark leading-none">00</p>
+              <p class="font-sans text-[10px] uppercase tracking-wider text-sageDark mt-1.5 font-medium">Mins</p>
+            </div>
+            <div class="rounded-2xl bg-ivory border border-goldLight/80 py-4 px-1 shadow-sm">
+              <p id="cd-secs" class="font-serif text-3xl sm:text-4xl font-semibold text-goldDark leading-none">00</p>
+              <p class="font-sans text-[10px] uppercase tracking-wider text-sageDark mt-1.5 font-medium">Secs</p>
+            </div>
+          </div>
+
+          <p id="countdown-note" class="font-serif italic text-base sm:text-lg text-espresso/80 mt-6">
+            Until we say &ldquo;I do&rdquo; under the Udaipur stars
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. WEDDING EVENTS SCHEDULE
+            Responsive Grid: 1-col Mobile, 2-col Tablet, 4-col Desktop
+    ========================================================== -->
+    <section id="events" class="paper-section-bg px-5 sm:px-10 lg:px-14 py-14 lg:py-20">
+      <div class="text-center mb-10 lg:mb-12 reveal">
+        <p class="font-sans fluid-eyebrow uppercase text-sageDark font-semibold mb-1">Join Us For</p>
+        <h2 class="font-script fluid-section-title text-espresso">The Celebrations</h2>
+        <div class="w-16 h-px bg-gold/60 mx-auto mt-3"></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
+        <!-- Event 1: Haldi -->
+        <article class="stationery-card rounded-3xl p-6 text-center flex flex-col justify-between reveal">
+          <div>
+            <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-[#fdf3d0] border border-goldLight flex items-center justify-center">
+              <svg class="w-7 h-7 text-[#c9952a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="12" cy="12" r="4" fill="currentColor" fill-opacity="0.25" />
+                <path stroke-linecap="round" d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12" />
+              </svg>
+            </div>
+            <h3 class="font-script text-4xl text-espresso">Haldi</h3>
+            <p class="font-sans text-[11px] uppercase tracking-[0.16em] text-goldDark font-semibold mt-1">
+              11 Dec 2026 &bull; 10:00 AM
+            </p>
+            <p class="font-serif text-lg text-espresso/85 mt-2">Poolside Courtyard, The Palace Lawns</p>
+            <span class="inline-block mt-3 px-3 py-1 rounded-full bg-[#fdf3d0]/80 text-[#96722B] font-sans text-[10px] uppercase tracking-wider font-medium">
+              Shades of Yellow
+            </span>
+          </div>
+          <a href="https://maps.google.com/?q=The+Oberoi+Udaivilas+Udaipur" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-1.5 mt-5 px-4 py-2 rounded-full border border-gold text-goldDark font-sans text-[10px] uppercase tracking-wider font-semibold hover:bg-gold hover:text-white transition">
+            View Map
+          </a>
+        </article>
+
+        <!-- Event 2: Mehndi -->
+        <article class="stationery-card rounded-3xl p-6 text-center flex flex-col justify-between reveal">
+          <div>
+            <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-sageLight border border-sage/40 flex items-center justify-center">
+              <svg class="w-7 h-7 text-sageDark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c4.5-3 7-7.5 7-12a7 7 0 10-14 0c0 4.5 2.5 9 7 12z" fill="currentColor" fill-opacity="0.18" />
+                <path stroke-linecap="round" d="M12 21V9" />
+              </svg>
+            </div>
+            <h3 class="font-script text-4xl text-espresso">Mehndi</h3>
+            <p class="font-sans text-[11px] uppercase tracking-[0.16em] text-goldDark font-semibold mt-1">
+              11 Dec 2026 &bull; 4:00 PM
+            </p>
+            <p class="font-serif text-lg text-espresso/85 mt-2">Garden Terrace, The Palace Lawns</p>
+            <span class="inline-block mt-3 px-3 py-1 rounded-full bg-sageLight text-sageDark font-sans text-[10px] uppercase tracking-wider font-medium">
+              Pastels &amp; Florals
+            </span>
+          </div>
+          <a href="https://maps.google.com/?q=The+Oberoi+Udaivilas+Udaipur" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-1.5 mt-5 px-4 py-2 rounded-full border border-gold text-goldDark font-sans text-[10px] uppercase tracking-wider font-semibold hover:bg-gold hover:text-white transition">
+            View Map
+          </a>
+        </article>
+
+        <!-- Event 3: Sangeet -->
+        <article class="stationery-card rounded-3xl p-6 text-center flex flex-col justify-between reveal">
+          <div>
+            <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-blushSoft border border-blush flex items-center justify-center">
+              <svg class="w-7 h-7 text-[#9f5c5c]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 18V5l12-2v13" />
+                <circle cx="6" cy="18" r="3" fill="currentColor" fill-opacity="0.2" />
+                <circle cx="18" cy="16" r="3" fill="currentColor" fill-opacity="0.2" />
+              </svg>
+            </div>
+            <h3 class="font-script text-4xl text-espresso">Sangeet</h3>
+            <p class="font-sans text-[11px] uppercase tracking-[0.16em] text-goldDark font-semibold mt-1">
+              11 Dec 2026 &bull; 8:00 PM
+            </p>
+            <p class="font-serif text-lg text-espresso/85 mt-2">Grand Ballroom, The Oberoi Udaivilas</p>
+            <span class="inline-block mt-3 px-3 py-1 rounded-full bg-blushSoft text-[#8a4d4d] font-sans text-[10px] uppercase tracking-wider font-medium">
+              Indo-Western Glam
+            </span>
+          </div>
+          <a href="https://maps.google.com/?q=The+Oberoi+Udaivilas+Udaipur" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-1.5 mt-5 px-4 py-2 rounded-full border border-gold text-goldDark font-sans text-[10px] uppercase tracking-wider font-semibold hover:bg-gold hover:text-white transition">
+            View Map
+          </a>
+        </article>
+
+        <!-- Event 4: Wedding & Phere -->
+        <article class="stationery-card rounded-3xl p-6 text-center flex flex-col justify-between reveal">
+          <div>
+            <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-[#f8ead7] border border-gold flex items-center justify-center">
+              <svg class="w-7 h-7 text-goldDark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c2.5 3.5 5 6 5 9.5a5 5 0 01-10 0C7 9 9.5 6.5 12 3z" fill="currentColor" fill-opacity="0.2" />
+                <path stroke-linecap="round" d="M5 20h14" />
+              </svg>
+            </div>
+            <h3 class="font-script text-4xl text-espresso">Wedding</h3>
+            <p class="font-sans text-[11px] uppercase tracking-[0.16em] text-goldDark font-semibold mt-1">
+              12 Dec 2026 &bull; 7:00 PM
+            </p>
+            <p class="font-serif text-lg text-espresso/85 mt-2">The Palace Lawns, Udaipur</p>
+            <span class="inline-block mt-3 px-3 py-1 rounded-full bg-[#f8ead7] text-goldDark font-sans text-[10px] uppercase tracking-wider font-medium">
+              Traditional Ethnic
+            </span>
+          </div>
+          <a href="https://maps.google.com/?q=The+Oberoi+Udaivilas+Udaipur" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-1.5 mt-5 px-4 py-2 rounded-full border border-gold text-goldDark font-sans text-[10px] uppercase tracking-wider font-semibold hover:bg-gold hover:text-white transition">
+            View Map
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. PHOTO GALLERY & 7. RSVP (2-Column on Laptop/Desktop)
+    ========================================================== -->
+    <section id="gallery-rsvp" class="paper-section-bg px-5 sm:px-10 lg:px-16 py-12 lg:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+        <!-- Left (5 cols on lg): Ornate Arched Photo Carousel -->
+        <div id="gallery" class="lg:col-span-5 text-center reveal">
+          <p class="font-sans fluid-eyebrow uppercase text-sageDark font-semibold mb-1">Captured With Love</p>
+          <h2 class="font-script fluid-section-title text-espresso mb-7">Our Moments</h2>
+
+          <div class="relative max-w-xs sm:max-w-sm mx-auto">
+            <div class="p-3 rounded-t-[180px] rounded-b-3xl bg-gradient-to-b from-sage via-sageDark to-sage border-2 border-gold shadow-xl">
+              <div class="relative overflow-hidden rounded-t-[168px] rounded-b-2xl border border-goldLight bg-ivory aspect-[3/4]">
+                <div id="carousel-track" class="flex h-full transition-transform duration-500 ease-out">
+                  <!-- Slide 1 -->
+                  <div class="relative min-w-full h-full bg-blushSoft flex items-center justify-center">
+                    <img src="assets/prewed-1.jpg"
+                      onerror="this.src='https://placehold.co/600x800/f6e6e4/51614e?text=Golden+Hour+Whispers'"
+                      alt="Golden Hour Whispers"
+                      class="w-full h-full object-cover object-top" />
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-espresso/80 via-espresso/35 to-transparent pt-10 pb-3 px-4 text-center">
+                      <p class="font-script text-2xl text-ivory leading-none drop-shadow">Golden Hour Whispers</p>
+                    </div>
+                  </div>
+                  <!-- Slide 2 -->
+                  <div class="relative min-w-full h-full bg-sageLight flex items-center justify-center">
+                    <img src="assets/prewed-2.jpg"
+                      onerror="this.src='https://placehold.co/600x800/e1e7df/96722b?text=A+Stroll+Through+Forever'"
+                      alt="A Stroll Through Forever"
+                      class="w-full h-full object-cover object-top" />
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-espresso/80 via-espresso/35 to-transparent pt-10 pb-3 px-4 text-center">
+                      <p class="font-script text-2xl text-ivory leading-none drop-shadow">A Stroll Through Forever</p>
+                    </div>
+                  </div>
+                  <!-- Slide 3 -->
+                  <div class="relative min-w-full h-full bg-cream flex items-center justify-center">
+                    <img src="assets/prewed-3.jpg"
+                      onerror="this.src='https://placehold.co/600x800/f4ebe0/51614e?text=Dancing+in+Tradition'"
+                      alt="Dancing in Tradition"
+                      class="w-full h-full object-cover object-center" />
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-espresso/80 via-espresso/35 to-transparent pt-10 pb-3 px-4 text-center">
+                      <p class="font-script text-2xl text-ivory leading-none drop-shadow">Dancing in Tradition</p>
+                    </div>
+                  </div>
+                  <!-- Slide 4 -->
+                  <div class="relative min-w-full h-full bg-blushSoft flex items-center justify-center">
+                    <img src="assets/prewed-4.jpg"
+                      onerror="this.src='https://placehold.co/600x800/f6e6e4/96722b?text=Petals+of+Joy'"
+                      alt="Petals of Joy"
+                      class="w-full h-full object-cover object-center" />
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-espresso/80 via-espresso/35 to-transparent pt-10 pb-3 px-4 text-center">
+                      <p class="font-script text-2xl text-ivory leading-none drop-shadow">Petals of Joy</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button id="carousel-prev" type="button" aria-label="Previous photo"
+              class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 w-10 h-10 rounded-full bg-ivory border border-gold text-goldDark shadow-md flex items-center justify-center hover:bg-gold hover:text-white transition">
+              &lsaquo;
+            </button>
+            <button id="carousel-next" type="button" aria-label="Next photo"
+              class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 w-10 h-10 rounded-full bg-ivory border border-gold text-goldDark shadow-md flex items-center justify-center hover:bg-gold hover:text-white transition">
+              &rsaquo;
+            </button>
+          </div>
+          <div id="carousel-dots" class="flex items-center justify-center gap-2 mt-5"></div>
+        </div>
+
+        <!-- Right (7 cols on lg): Spacious RSVP Form -->
+        <div id="rsvp" class="lg:col-span-7 reveal">
+          <div class="stationery-card rounded-3xl px-6 py-10 sm:px-10">
+            <div class="text-center mb-7">
+              <p class="font-sans fluid-eyebrow uppercase text-sageDark font-semibold mb-1">
+                Kindly Reply By 30 November 2026
+              </p>
+              <h2 class="font-script fluid-section-title text-espresso">Will You Join Us?</h2>
+              <p class="font-serif italic text-base sm:text-lg text-espresso/75 mt-1">
+                Your presence would make our day complete.
+              </p>
+            </div>
+
+            <form id="rsvp-form" class="space-y-4 font-sans text-sm" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="rsvp-name" class="block text-[11px] uppercase tracking-wider text-sageDark font-semibold mb-1.5">
+                    Full Name *
+                  </label>
+                  <input id="rsvp-name" type="text" required placeholder="Your full name"
+                    class="w-full px-4 py-3 rounded-xl bg-white/95 border border-goldLight focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition" />
+                  <p id="rsvp-name-err" class="hidden text-xs text-rose-700 mt-1">Please enter your full name.</p>
+                </div>
+
+                <div>
+                  <label for="rsvp-phone" class="block text-[11px] uppercase tracking-wider text-sageDark font-semibold mb-1.5">
+                    Phone Number (Optional)
+                  </label>
+                  <input id="rsvp-phone" type="tel" placeholder="+91 98765 43210"
+                    class="w-full px-4 py-3 rounded-xl bg-white/95 border border-goldLight focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition" />
+                </div>
+              </div>
+
+              <!-- Attendance Toggle -->
+              <div>
+                <span class="block text-[11px] uppercase tracking-wider text-sageDark font-semibold mb-1.5">
+                  Will You Be There?
+                </span>
+                <div class="grid grid-cols-2 gap-3">
+                  <button type="button" data-attend="yes"
+                    class="attend-btn py-3 px-2 rounded-xl border border-sageDark bg-sageDark text-ivory text-xs font-semibold transition">
+                    Joyfully Accept
+                  </button>
+                  <button type="button" data-attend="no"
+                    class="attend-btn py-3 px-2 rounded-xl border border-goldLight bg-white/90 text-espresso text-xs font-semibold hover:border-gold transition">
+                    Regretfully Decline
+                  </button>
+                </div>
+              </div>
+
+              <!-- Guest Count + Events Attending -->
+              <div id="attending-details" class="space-y-4">
+                <div>
+                  <label for="rsvp-guests" class="block text-[11px] uppercase tracking-wider text-sageDark font-semibold mb-1.5">
+                    Number of Guests
+                  </label>
+                  <select id="rsvp-guests"
+                    class="w-full px-4 py-3 rounded-xl bg-white/95 border border-goldLight focus:outline-none focus:border-gold transition">
+                    <option value="1">1 Guest</option>
+                    <option value="2" selected>2 Guests</option>
+                    <option value="3">3 Guests</option>
+                    <option value="4">4 Guests</option>
+                    <option value="5">5 Guests</option>
+                    <option value="6">6 Guests</option>
+                  </select>
+                </div>
+
+                <div>
+                  <span class="block text-[11px] uppercase tracking-wider text-sageDark font-semibold mb-2">
+                    Events You'll Attend
+                  </span>
+                  <div class="grid grid-cols-2 gap-2.5">
+                    <label class="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/90 border border-goldLight/80 cursor-pointer hover:border-gold transition">
+                      <input type="checkbox" name="rsvp-events" value="Haldi" checked class="accent-sageDark w-4 h-4 rounded" />
+                      <span class="text-xs font-medium">Haldi</span>
+                    </label>
+                    <label class="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/90 border border-goldLight/80 cursor-pointer hover:border-gold transition">
+                      <input type="checkbox" name="rsvp-events" value="Mehndi" checked class="accent-sageDark w-4 h-4 rounded" />
+                      <span class="text-xs font-medium">Mehndi</span>
+                    </label>
+                    <label class="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/90 border border-goldLight/80 cursor-pointer hover:border-gold transition">
+                      <input type="checkbox" name="rsvp-events" value="Sangeet" checked class="accent-sageDark w-4 h-4 rounded" />
+                      <span class="text-xs font-medium">Sangeet</span>
+                    </label>
+                    <label class="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/90 border border-goldLight/80 cursor-pointer hover:border-gold transition">
+                      <input type="checkbox" name="rsvp-events" value="Wedding" checked class="accent-sageDark w-4 h-4 rounded" />
+                      <span class="text-xs font-medium">Wedding &amp; Phere</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label for="rsvp-message" class="block text-[11px] uppercase tracking-wider text-sageDark font-semibold mb-1.5">
+                  Message &amp; Blessings (Optional)
+                </label>
+                <textarea id="rsvp-message" rows="3" placeholder="Share your warm wishes..."
+                  class="w-full px-4 py-3 rounded-xl bg-white/95 border border-goldLight focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition resize-none"></textarea>
+              </div>
+
+              <button type="submit"
+                class="w-full py-3.5 rounded-full bg-sageDark text-ivory font-sans text-xs uppercase tracking-[0.22em] font-semibold shadow-md hover:bg-sage active:scale-[0.99] transition">
+                Send RSVP
+              </button>
+            </form>
+
+            <!-- Confirmation State -->
+            <div id="rsvp-confirmation" class="hidden text-center py-6 space-y-4">
+              <div class="w-14 h-14 mx-auto rounded-full bg-sageLight text-sageDark flex items-center justify-center">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <h3 class="font-script text-4xl text-espresso">Thank You!</h3>
+              <p id="rsvp-summary-text" class="font-serif text-lg text-espresso/85 leading-relaxed"></p>
+              <button id="rsvp-edit-btn" type="button"
+                class="inline-flex items-center justify-center px-6 py-2.5 rounded-full border border-gold text-goldDark font-sans text-xs uppercase tracking-wider font-semibold hover:bg-gold hover:text-white transition">
+                Edit or Submit Another Response
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8. CLOSING BANNER
+    ========================================================== -->
+    <footer class="relative px-6 py-20 lg:py-24 text-center bg-gradient-to-b from-ivory via-[#f4e2db] to-[#e9c8be] border-t border-goldLight/40">
+      <div class="max-w-md mx-auto reveal">
+        <p class="font-sans fluid-eyebrow uppercase text-goldDark font-semibold mb-3">
+          With Love &amp; Gratitude
+        </p>
+        <p class="font-script text-6xl text-espresso mb-3">A &amp; A</p>
+        <p class="font-serif italic text-xl sm:text-2xl text-espresso/85 leading-relaxed">
+          We can't wait to celebrate this beautiful beginning with you!
+        </p>
+        <div class="w-16 h-px bg-gold/60 mx-auto my-6"></div>
+        <p class="font-sans text-[11px] uppercase tracking-[0.22em] text-espresso/65">
+          The Kapoor &amp; Shah Families &bull; Udaipur
+        </p>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- =========================================================
+       FLOATING CONTROLS (Auto-Scroll & Music Toggle)
+  ========================================================== -->
+  <div class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-2.5">
+    <button id="autoscroll-btn" type="button" aria-label="Toggle Auto Scroll"
+      class="flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-ivory/95 border border-goldLight text-sageDark shadow-lg backdrop-blur-sm hover:bg-white transition">
+      <svg id="autoscroll-icon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M8 5v14l11-7z" />
+      </svg>
+      <span id="autoscroll-label" class="font-sans text-[10px] uppercase tracking-wider font-semibold">Auto-Scroll</span>
+    </button>
+
+    <button id="music-btn" type="button" aria-label="Toggle Background Music"
+      class="w-12 h-12 rounded-full bg-sageDark text-ivory border border-goldLight/60 shadow-lg flex items-center justify-center hover:bg-sage transition">
+      <div class="flex items-end gap-0.5 h-4">
+        <span class="eq-bar h-2"></span>
+        <span class="eq-bar h-3"></span>
+        <span class="eq-bar h-1.5"></span>
+      </div>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT LOGIC
+  ========================================================== -->
+  <script>
+    /* =========================================================
+       1, 2 & 3. SPLASH DOOR -> SPLIT CURTAINS -> FLASH REVEAL
+    ========================================================== */
+    const splashGate = document.getElementById('splash-gate');
+    const openSeal = document.getElementById('open-seal');
+    const curtainSplitWrap = document.getElementById('curtain-split-wrap');
+    const curtainLeft = document.getElementById('curtain-left');
+    const curtainRight = document.getElementById('curtain-right');
+    const curtainOpenLayer = document.getElementById('curtain-open-layer');
+    const heroCourtyardBg = document.getElementById('hero-courtyard-bg');
+    const heroContent = document.getElementById('hero-content');
+    const flashRevealOverlay = document.getElementById('flash-reveal-overlay');
+
+    let curtainRunId = 0;
+
+    function triggerGoldenFlash() {
+      flashRevealOverlay.classList.remove('flashing');
+      void flashRevealOverlay.offsetWidth;
+      flashRevealOverlay.classList.add('flashing');
+    }
+
+    function runCurtainAnimation({ immediateBackdrop = false } = {}) {
+      const runId = ++curtainRunId;
+
+      // Reset curtains, flash, and hero typography to pre-reveal state with forced reflow
+      curtainSplitWrap.classList.remove('parted');
+      curtainLeft.style.animation = 'none';
+      curtainRight.style.animation = 'none';
+      curtainOpenLayer.classList.remove('revealed');
+      curtainOpenLayer.style.animation = 'none';
+      curtainOpenLayer.style.opacity = immediateBackdrop ? '0.65' : '0';
+      heroCourtyardBg.classList.remove('revealed');
+      heroCourtyardBg.style.animation = 'none';
+      heroCourtyardBg.style.opacity = immediateBackdrop ? '0.92' : '0.18';
+      heroContent.classList.remove('revealed');
+      flashRevealOverlay.classList.remove('flashing');
+
+      void curtainSplitWrap.offsetWidth;
+
+      // Stage 2: Part closed curtains smoothly to left and right edges
+      requestAnimationFrame(() => {
+        if (runId !== curtainRunId) return;
+
+        heroCourtyardBg.classList.add('revealed');
+        heroCourtyardBg.style.opacity = '1';
+        heroCourtyardBg.style.animation = 'courtyardReveal 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards';
+
+        curtainSplitWrap.classList.add('parted');
+        if (typeof curtainLeft.animate === 'function' && typeof curtainRight.animate === 'function') {
+          curtainLeft.animate(
+            [
+              { transform: 'translateX(0) scaleX(1)', opacity: 1 },
+              { transform: 'translateX(-72%) scaleX(0.45)', opacity: 0.72, offset: 0.65 },
+              { transform: 'translateX(-102%) scaleX(0.22)', opacity: 0.12 }
+            ],
+            { duration: 1550, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+          );
+          curtainRight.animate(
+            [
+              { transform: 'translateX(0) scaleX(1)', opacity: 1 },
+              { transform: 'translateX(72%) scaleX(0.45)', opacity: 0.72, offset: 0.65 },
+              { transform: 'translateX(102%) scaleX(0.22)', opacity: 0.12 }
+            ],
+            { duration: 1550, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+          );
+        } else {
+          curtainLeft.style.animation = 'curtainSplitLeft 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards';
+          curtainRight.style.animation = 'curtainSplitRight 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards';
+        }
+
+        // Settle open floral drapes over courtyard mid-way through parting
+        setTimeout(() => {
+          if (runId !== curtainRunId) return;
+          curtainOpenLayer.classList.add('revealed');
+          curtainOpenLayer.style.opacity = '0.96';
+          if (typeof curtainOpenLayer.animate === 'function') {
+            curtainOpenLayer.animate(
+              [
+                { opacity: 0, transform: 'translateY(-14px) scale(1.03)' },
+                { opacity: 0.96, transform: 'translateY(0) scale(1)' }
+              ],
+              { duration: 1150, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+            );
+          } else {
+            curtainOpenLayer.style.animation = 'openDrapesSettle 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards';
+          }
+        }, 650);
+
+        // Stage 3: Luminous ivory/gold flash + crisp hero typography reveal as curtains finish parting
+        setTimeout(() => {
+          if (runId !== curtainRunId) return;
+          triggerGoldenFlash();
+          heroContent.classList.add('revealed');
+          curtainSplitWrap.classList.add('hidden-after-open');
+        }, 1250);
+      });
+    }
+
+    openSeal.addEventListener('click', () => {
+      // Stage 1: Swing open double palace doors over the cream curtain backdrop (no dark gap)
+      splashGate.classList.add('opening');
+      document.body.classList.remove('locked');
+
+      // Fade out the door frame quickly as the split curtains take over
+      setTimeout(() => {
+        splashGate.classList.add('opened');
+      }, 650);
+
+      // Stage 2: Part curtains open, then reveal the main page once curtains finish opening
+      setTimeout(() => {
+        runCurtainAnimation({ immediateBackdrop: false });
+      }, 320);
+    });
+
+    // Keep hero typography tucked behind the closed curtains on initial load
+    window.addEventListener('DOMContentLoaded', () => {
+      heroCourtyardBg.style.opacity = '0.25';
+      curtainOpenLayer.style.opacity = '0';
+      heroContent.classList.remove('revealed');
+    });
+
+    /* =========================================================
+       AMBIENT FLOATING PETALS CANVAS
+    ========================================================== */
+    const petalsCanvas = document.getElementById('petals-canvas');
+    const pCtx = petalsCanvas.getContext('2d');
+    let petals = [];
+
+    function resizePetalsCanvas() {
+      petalsCanvas.width = window.innerWidth;
+      petalsCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizePetalsCanvas);
+    resizePetalsCanvas();
+
+    const petalColors = [
+      'rgba(232,183,178,0.6)',
+      'rgba(246,230,228,0.75)',
+      'rgba(223,197,138,0.5)',
+      'rgba(122,139,118,0.35)'
+    ];
+    for (let i = 0; i < 20; i++) {
+      petals.push({
+        x: Math.random() * petalsCanvas.width,
+        y: Math.random() * petalsCanvas.height,
+        r: 4 + Math.random() * 5,
+        vy: 0.4 + Math.random() * 0.7,
+        vx: -0.3 + Math.random() * 0.6,
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.02,
+        color: petalColors[i % petalColors.length],
+      });
+    }
+
+    function animatePetals() {
+      pCtx.clearRect(0, 0, petalsCanvas.width, petalsCanvas.height);
+      petals.forEach((p) => {
+        p.y += p.vy;
+        p.x += p.vx + Math.sin(p.y * 0.01) * 0.35;
+        p.rot += p.vr;
+        if (p.y > petalsCanvas.height + 20) {
+          p.y = -20;
+          p.x = Math.random() * petalsCanvas.width;
+        }
+        pCtx.save();
+        pCtx.translate(p.x, p.y);
+        pCtx.rotate(p.rot);
+        pCtx.fillStyle = p.color;
+        pCtx.beginPath();
+        pCtx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, Math.PI * 2);
+        pCtx.fill();
+        pCtx.restore();
+      });
+      requestAnimationFrame(animatePetals);
+    }
+    animatePetals();
+
+    /* =========================================================
+       SCROLL REVEAL (IntersectionObserver)
+    ========================================================== */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    /* =========================================================
+       LIVE COUNTDOWN TIMER (Target: 12 Dec 2026)
+    ========================================================== */
+    const targetDate = new Date('December 12, 2026 19:00:00 GMT+0530').getTime();
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = targetDate - now;
+      if (diff <= 0) {
+        document.getElementById('countdown-note').textContent = 'The celebration is here! ✨';
+        return;
+      }
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* =========================================================
+       CONFETTI BURST HELPER
+    ========================================================== */
+    function fireConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const palette = ['#C49A45', '#DFC58A', '#E8B7B2', '#7A8B76', '#F6E6E4'];
+      const particles = Array.from({ length: 90 }, () => ({
+        x: canvas.width / 2 + (Math.random() - 0.5) * 160,
+        y: canvas.height * 0.45,
+        vx: (Math.random() - 0.5) * 10,
+        vy: -Math.random() * 10 - 2,
+        size: 4 + Math.random() * 5,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        life: 1,
+        rotation: Math.random() * 360
+      }));
+
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.22;
+          p.life -= 0.013;
+          p.rotation += 4;
+          if (p.life > 0) {
+            ctx.save();
+            ctx.globalAlpha = p.life;
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rotation * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.7);
+            ctx.restore();
+          }
+        });
+        frame++;
+        if (frame < 95) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    /* =========================================================
+       4. SCRATCH-TO-REVEAL HEART CARD
+    ========================================================== */
+    const scratchCanvas = document.getElementById('scratch-canvas');
+    const sCtx = scratchCanvas.getContext('2d');
+    const scratchStatus = document.getElementById('scratch-status');
+    const resetScratchBtn = document.getElementById('reset-scratch');
+    let isDrawing = false;
+    let isRevealed = false;
+
+    function initScratchFoil() {
+      isRevealed = false;
+      scratchCanvas.style.opacity = '1';
+      scratchCanvas.style.transition = 'opacity 0.6s ease';
+      sCtx.globalCompositeOperation = 'source-over';
+
+      const grad = sCtx.createLinearGradient(0, 0, 280, 260);
+      grad.addColorStop(0, '#8ea388');
+      grad.addColorStop(0.5, '#72896d');
+      grad.addColorStop(1, '#98ad93');
+      sCtx.fillStyle = grad;
+      sCtx.fillRect(0, 0, 280, 260);
+
+      sCtx.fillStyle = 'rgba(255,255,255,0.45)';
+      for (let i = 0; i < 42; i++) {
+        sCtx.beginPath();
+        sCtx.arc(Math.random() * 280, Math.random() * 260, Math.random() * 2 + 0.5, 0, Math.PI * 2);
+        sCtx.fill();
+      }
+
+      sCtx.fillStyle = '#FAF5EE';
+      sCtx.font = '600 13px "Montserrat", sans-serif';
+      sCtx.textAlign = 'center';
+      sCtx.fillText('SCRATCH HERE', 140, 128);
+      scratchStatus.textContent = 'Keep scratching to reveal the date...';
+      resetScratchBtn.classList.add('hidden');
+    }
+
+    function getScratchPos(e) {
+      const rect = scratchCanvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: ((clientX - rect.left) / rect.width) * scratchCanvas.width,
+        y: ((clientY - rect.top) / rect.height) * scratchCanvas.height,
+      };
+    }
+
+    function scratchAt(e) {
+      if (!isDrawing || isRevealed) return;
+      stopAutoScroll();
+      const pos = getScratchPos(e);
+      sCtx.globalCompositeOperation = 'destination-out';
+      sCtx.beginPath();
+      sCtx.arc(pos.x, pos.y, 24, 0, Math.PI * 2);
+      sCtx.fill();
+
+      const imgData = sCtx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
+      let cleared = 0;
+      const total = imgData.length / 4;
+      for (let i = 3; i < imgData.length; i += 16) {
+        if (imgData[i] < 128) cleared++;
+      }
+      if ((cleared / (total / 4)) * 100 > 45) {
+        isRevealed = true;
+        scratchCanvas.style.opacity = '0';
+        scratchStatus.textContent = 'We cannot wait to celebrate with you!';
+        resetScratchBtn.classList.remove('hidden');
+        fireConfetti();
+      }
+    }
+
+    scratchCanvas.addEventListener('mousedown', (e) => { isDrawing = true; scratchAt(e); });
+    window.addEventListener('mouseup', () => { isDrawing = false; });
+    scratchCanvas.addEventListener('mousemove', scratchAt);
+    scratchCanvas.addEventListener('touchstart', (e) => { isDrawing = true; scratchAt(e); }, { passive: true });
+    window.addEventListener('touchend', () => { isDrawing = false; });
+    scratchCanvas.addEventListener('touchmove', (e) => { e.preventDefault(); scratchAt(e); }, { passive: false });
+    resetScratchBtn.addEventListener('click', initScratchFoil);
+
+    initScratchFoil();
+
+    /* =========================================================
+       6. PHOTO GALLERY CAROUSEL
+    ========================================================== */
+    const track = document.getElementById('carousel-track');
+    const dotsWrap = document.getElementById('carousel-dots');
+    const slideCount = track.children.length;
+    let currentSlide = 0;
+
+    function updateCarousel() {
+      track.style.transform = `translateX(-${currentSlide * 100}%)`;
+      Array.from(dotsWrap.children).forEach((dot, idx) => {
+        dot.className = idx === currentSlide
+          ? 'w-6 h-2 rounded-full bg-gold transition-all'
+          : 'w-2 h-2 rounded-full bg-goldLight/70 hover:bg-gold transition-all';
+      });
+    }
+
+    for (let i = 0; i < slideCount; i++) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('aria-label', `Go to slide ${i + 1}`);
+      btn.addEventListener('click', () => { currentSlide = i; updateCarousel(); });
+      dotsWrap.appendChild(btn);
+    }
+
+    document.getElementById('carousel-prev').addEventListener('click', () => {
+      currentSlide = (currentSlide - 1 + slideCount) % slideCount;
+      updateCarousel();
+      restartCarouselAutoSlide();
+    });
+    document.getElementById('carousel-next').addEventListener('click', () => {
+      currentSlide = (currentSlide + 1) % slideCount;
+      updateCarousel();
+      restartCarouselAutoSlide();
+    });
+
+    let carouselAutoTimer = setInterval(() => {
+      currentSlide = (currentSlide + 1) % slideCount;
+      updateCarousel();
+    }, 4500);
+
+    function restartCarouselAutoSlide() {
+      clearInterval(carouselAutoTimer);
+      carouselAutoTimer = setInterval(() => {
+        currentSlide = (currentSlide + 1) % slideCount;
+        updateCarousel();
+      }, 4500);
+    }
+
+    let touchStartX = 0;
+    track.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener('touchend', (e) => {
+      const diff = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 40) {
+        currentSlide = diff > 0
+          ? (currentSlide + 1) % slideCount
+          : (currentSlide - 1 + slideCount) % slideCount;
+        updateCarousel();
+        restartCarouselAutoSlide();
+      }
+    });
+    updateCarousel();
+
+    /* =========================================================
+       7. INTERACTIVE RSVP FORM
+    ========================================================== */
+    const rsvpForm = document.getElementById('rsvp-form');
+    const rsvpConfirmation = document.getElementById('rsvp-confirmation');
+    const rsvpSummaryText = document.getElementById('rsvp-summary-text');
+    const attendingDetails = document.getElementById('attending-details');
+    const attendBtns = document.querySelectorAll('.attend-btn');
+    let attendance = 'yes';
+
+    attendBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        attendance = btn.dataset.attend;
+        attendBtns.forEach((b) => {
+          const active = b.dataset.attend === attendance;
+          b.className = active
+            ? 'attend-btn py-3 px-2 rounded-xl border border-sageDark bg-sageDark text-ivory text-xs font-semibold transition'
+            : 'attend-btn py-3 px-2 rounded-xl border border-goldLight bg-white/90 text-espresso text-xs font-semibold hover:border-gold transition';
+        });
+        attendingDetails.style.display = attendance === 'yes' ? 'block' : 'none';
+      });
+    });
+
+    rsvpForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      stopAutoScroll();
+      const nameInput = document.getElementById('rsvp-name');
+      const nameErr = document.getElementById('rsvp-name-err');
+      const name = nameInput.value.trim();
+
+      if (!name) {
+        nameErr.classList.remove('hidden');
+        nameInput.focus();
+        return;
+      }
+      nameErr.classList.add('hidden');
+
+      const events = Array.from(document.querySelectorAll('input[name="rsvp-events"]:checked')).map((el) => el.value);
+      const guests = attendance === 'yes' ? Number(document.getElementById('rsvp-guests').value) : 0;
+
+      rsvpForm.classList.add('hidden');
+      rsvpConfirmation.classList.remove('hidden');
+      if (attendance === 'yes') {
+        const eventList = events.length ? ` for <strong>${events.join(', ')}</strong>` : '';
+        rsvpSummaryText.innerHTML = `Dear <strong>${name}</strong>, we have joyfully recorded your RSVP for <strong>${guests} guest${guests > 1 ? 's' : ''}</strong>${eventList}. We can't wait to celebrate together in Udaipur!`;
+        fireConfetti();
+      } else {
+        rsvpSummaryText.innerHTML = `Dear <strong>${name}</strong>, thank you for letting us know. We will miss you at the celebration and cherish your warm wishes!`;
+      }
+    });
+
+    document.getElementById('rsvp-edit-btn').addEventListener('click', () => {
+      rsvpConfirmation.classList.add('hidden');
+      rsvpForm.classList.remove('hidden');
+    });
+
+    /* =========================================================
+       8. FLOATING CONTROLS (Music & Auto-Scroll)
+    ========================================================== */
+    const musicBtn = document.getElementById('music-btn');
+    const bgMusic = document.getElementById('bg-music');
+    let isMusicPlaying = false;
+
+    musicBtn.addEventListener('click', () => {
+      isMusicPlaying = !isMusicPlaying;
+      musicBtn.classList.toggle('music-playing', isMusicPlaying);
+      if (isMusicPlaying) {
+        bgMusic.play().catch(() => {
+          isMusicPlaying = false;
+          musicBtn.classList.remove('music-playing');
+        });
+      } else {
+        bgMusic.pause();
+      }
+    });
+
+    const autoScrollBtn = document.getElementById('autoscroll-btn');
+    const autoScrollLabel = document.getElementById('autoscroll-label');
+    let autoScrollTimer = null;
+
+    function startAutoScroll() {
+      if (autoScrollTimer) return;
+      autoScrollLabel.textContent = 'Scrolling';
+      autoScrollBtn.classList.add('border-gold', 'text-goldDark');
+      autoScrollTimer = setInterval(() => {
+        if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) stopAutoScroll();
+        else window.scrollBy(0, 1);
+      }, 22);
+    }
+
+    function stopAutoScroll() {
+      if (!autoScrollTimer) return;
+      clearInterval(autoScrollTimer);
+      autoScrollTimer = null;
+      autoScrollLabel.textContent = 'Auto-Scroll';
+      autoScrollBtn.classList.remove('border-gold', 'text-goldDark');
+    }
+
+    autoScrollBtn.addEventListener('click', () => {
+      if (autoScrollTimer) stopAutoScroll();
+      else startAutoScroll();
+    });
+
+    ['wheel', 'touchstart', 'keydown'].forEach((evt) => {
+      window.addEventListener(evt, (e) => {
+        if (autoScrollTimer && !autoScrollBtn.contains(e.target)) stopAutoScroll();
+      }, { passive: true });
+    });
+  </script>
+</body>
+</html>
